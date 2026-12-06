@@ -38,8 +38,7 @@ WiFiServer rtspServer(8554);
 #ifdef SOFTAP_MODE
 IPAddress apIP = IPAddress(192, 168, 1, 1);
 #else
-const char *ssid =     "GWLAN";         // Put your SSID here
-const char *password = "aabbaabb1122334455ffffffff";     // Put your PASSWORD here
+re
 #endif
 
 #ifdef ENABLE_WEBSERVER
