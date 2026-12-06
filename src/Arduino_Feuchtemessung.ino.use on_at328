@@ -1,0 +1,195 @@
+
+#include <Wire.h>
+
+#define MAX_ADC 4
+int messwert[MAX_ADC], looping, rbytes = 0;
+char rstring[32];
+int port_is_on[MAX_ADC], recv;
+int action;
+
+#define I2C_DEVIVE_ID 8
+
+void setup()
+{ 
+ Wire.begin(I2C_DEVIVE_ID);                // join i2c bus with address #8
+//  Wire.onReceive(receiveEvent); // register event
+  Wire.onRequest(requestEvent); // register event
+
+
+  Serial.begin(57600);
+  delay(1000);
+  RexPrintfln((char *) "INIT,\n Alle Ports werden aktiviert");
+  RexPrintf((char *) " I2C NEW  DeviceID: ");
+  RexPrintfln(I2C_DEVIVE_ID);
+  RexPrintfln((char *) "Ports koennen mit Befehlen ein/ausgeschaltet werden");
+  RexPrintfln((char *) "1. Byte Port , 2. Byte Zustand");
+  RexPrintfln((char *) "Zustand 0 = AUS, 1= AN , 2 = AN Reverse Input");
+  RexPrintfln((char *) " 00 schaltet Port 0 Aus, 01 Schalte ihn ein");
+  RexPrintfln((char *) " 10 schaltet Port 1 Aus, 11 Schalte ihn ein, usw");
+  RexPrintfln((char *) " X startet die Messung, XX fuer permanenten Durchlauf");
+  RexPrintf((char *) " Es sind ");
+  RexPrintf( MAX_ADC);
+  RexPrintfln((char *) " Ports moeglich");
+  for (int x = 0; x < MAX_ADC; x++) port_is_on[x] = 1; // Schalte alle Ports ein
+
+}
+
+void receiveEvent(int howMany) {
+  
+  while (1 < Wire.available()) { // loop through all but the last
+    char recv = Wire.read(); // receive byte as a character
+    RexPrintf(recv);         // print the character#
+    
+  }
+  int x = Wire.read();    // receive byte as an integer
+  RexPrintfln(x);         // print the integer
+}
+
+void requestEvent() {
+  char cstring[32];
+  int messiwert;
+  int data_package=5 * MAX_ADC;
+  byte data;
+  
+//  Wire.write("hello "); // respond with message of 6 bytes
+    RexPrintfln((char *) " I2C request");
+
+
+    for (int looping = 0; looping < MAX_ADC; looping ++)
+    {
+      if (port_is_on[looping])
+      {
+        if (port_is_on[looping] == 2 ) messiwert=1024 - messwert[looping];
+        else messiwert = messwert[looping];
+        data=looping;
+        Wire.write(data);
+        data=messiwert;       // Low byte
+        Wire.write(data);
+        data=messiwert >>8; // High Byte
+        Wire.write(data);
+      }
+      //delay(10); 
+    }
+
+  // as expected by master
+}
+
+int ananass(int port)
+{
+
+  int buffi=0;
+  for (int x = 0; x < 10; x++) buffi+= analogRead(port);
+  return (buffi / 10);
+}
+
+
+void action_loop()
+{
+static int aloop=0;  
+  action=1;
+  delay(30);
+  if (action && aloop++ > 1000)
+  {
+    if (  port_is_on[0] )
+    { messwert[0] = ananass(A0);
+      delay(10);
+    }
+    if (  port_is_on[1] ) {
+      messwert[1] = ananass(A1);
+      delay(10);
+    }
+    if (  port_is_on[2] ) {
+      messwert[2] = ananass(A2);
+      delay(10);
+    }
+    if (  port_is_on[3] ) {
+      messwert[3] = ananass(A3);
+      delay(10);
+    }
+    if (  port_is_on[4] ) {
+      messwert[4] = ananass(A4);
+      delay(10);
+    }
+    RexPrintfln((char *) "Feuchtigkeits-Messwerte"); //Ausgabe am Serial-Monitor: Das Wort „Feuchtigkeits-Messwerte"
+    for (looping = 0; looping < MAX_ADC; looping ++)
+    {
+      if (port_is_on[looping])
+      {
+        RexPrintf((char *) "Port ");
+        RexPrintf(looping);
+        RexPrintf((char *) ": ");
+        if (port_is_on[looping] == 2 ) RexPrintfln(1024 - messwert[looping]);
+        else RexPrintfln(messwert[looping]);
+      }
+      delay(10); 
+    }
+    if (action == 1) action = 0;
+    aloop=0;
+  }
+
+}
+void loop()
+{ //Hier beginnt der Hauptteil
+  action_loop();
+  /*
+  if (action)
+  {
+    if (  port_is_on[0] )
+    { messwert[0] = ananass(A0);
+      delay(10);
+    }
+    if (  port_is_on[1] ) {
+      messwert[1] = ananass(A1);
+      delay(10);
+    }
+    if (  port_is_on[2] ) {
+      messwert[2] = ananass(A2);
+      delay(10);
+    }
+    if (  port_is_on[3] ) {
+      messwert[3] = ananass(A3);
+      delay(10);
+    }
+    if (  port_is_on[4] ) {
+      messwert[4] = ananass(A4);
+      delay(10);
+    }
+    RexPrintfln((char *) "Feuchtigkeits-Messwerte"); //Ausgabe am Serial-Monitor: Das Wort „Feuchtigkeits-Messwerte"
+    for (looping = 0; looping < MAX_ADC; looping ++)
+    {
+      if (port_is_on[looping])
+      {
+        RexPrintf((char *) "Port ");
+        RexPrintf(looping);
+        RexPrintf((char *) ": ");
+        if (port_is_on[looping] == 2 ) RexPrintfln(1024 - messwert[looping]);
+        else RexPrintfln(messwert[looping]);
+      }
+      delay(10); 
+    }
+    if (action == 1) action = 0;
+  }
+  */
+  if (Serial.available())
+  {
+    recv = Serial.read();
+    if (recv == 10 || recv == 13 || rbytes >= 3)
+    {
+      rstring[rbytes] = 0;
+      if (rbytes != 0)
+      {
+        rbytes = 0;
+        if (rstring[0] == 'X') {
+          action = 1;
+          if (rstring[1] == 'X') action = 2;
+        }
+        else if ((rstring[0] - 48) < 5 && (rstring[0] - 48) >= 0) port_is_on[rstring[0] - 48] = rstring[1] - 48;
+      }
+    }
+    else
+    {
+      rstring[rbytes++] = recv;
+    }
+  }
+}
+

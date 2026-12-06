@@ -1,0 +1,653 @@
+//
+// REXOMAT , software for ESP8266 & ESP32 - 2023 A.Brodersen
+// based on several libraries and snippets from the internet
+//
+#include "rex.h"
+#if not defined __REX_EVENTS_H
+#define __REX_EVENTS_H 1
+// Event Tabelle
+// Hier sind HTML Rückgabewerte von Buttons, Felder etc
+//
+
+// STD Events , normal usage
+#define VENTIL1MINUS 1 // Heizung eine Stufe zu
+#define VENTIL1PLUS 2  // auf eine Stufe
+#define VENTIL1AUS 3   // ZU
+#define VENTIL1VOLL 4  // voll auf
+#define FORCECLOSE 5   // mit schwung Ventil schliessen
+#define SWITCHON 10    // Magnetschalter AN, Tür zu
+#define SWITCHOFF 11   // Auf
+#define RELAIS1_ON 12  // Relais 1 AN
+#define RELAIS2_ON 13
+#define RELAIS1_OFF 14
+#define RELAIS2_OFF 15
+#define VENTIL1_ 16     // Setze Ventil_Pos 0-9
+#define SERVOPLUS 20    // ServoStep+1
+#define SERVOMINUS 21   // ServoStep-1
+#define SERVOPLUS10 22  // ServoStep+10
+#define SERVOMINUS10 23 // ServoStep-10
+#define SERVOZU 24
+#define SERVOAUF 25
+#define SERVOMID1 26 // mittlere POS 1
+#define SERVOMID2 27 // mittlere POS 2
+
+// ROBO ARM SERVO DEFINES
+#define ROBOTBASE_ROTATE_MINUS 30
+#define ROBOTBASE_ROTATE_PLUS 31
+#define ROBOTBASE_ROTATE_MINUS_FAST 32
+#define ROBOTBASE_ROTATE_PLUS_FAST 33
+#define ROBOTBASE_ARM_MINUS 34
+#define ROBOTBASE_ARM_PLUS 35
+#define ROBOTBASE_ARM_MINUS_FAST 36
+#define ROBOTBASE_ARM_PLUS_FAST 37
+#define ROBOT_ARM_MINUS 38
+#define ROBOT_ARM_PLUS 39
+#define ROBOT_ARM_MINUS_FAST 41
+#define ROBOT_ARM_PLUS_FAST 42
+#define ROBOT_WRIST_MINUS 43
+#define ROBOT_WRIST_PLUS 44
+#define ROBOT_WRIST_MINUS_FAST 45
+#define ROBOT_WRIST_PLUS_FAST 46
+#define ROBOT_CLAW_ROTATE_MINUS 47
+#define ROBOT_CLAW_ROTATE_PLUS 48
+#define ROBOT_CLAW_ROTATE_MINUS_FAST 49
+#define ROBOT_CLAW_ROTATE_PLUS_FAST 51
+#define ROBOT_CLAW_MINUS 52
+#define ROBOT_CLAW_PLUS 53
+#define ROBOT_CLAW_MINUS_FAST 54
+#define ROBOT_CLAW_PLUS_FAST 55
+
+#define RELAIS3_OFF 56
+#define RELAIS4_OFF 57
+#define RELAIS4_ON 58
+#define RELAIS3_ON 59
+
+#define IRF520_OFF 60
+#define IRF520_ON 61
+#define IRF520_MIN 62
+#define IRF520_MID 63
+#define IRF520_SET 64
+
+#define STEPPERPLUS 70    // ServoStep+1
+#define STEPPERMINUS 71   // ServoStep-1
+#define STEPPERPLUS10 72  // ServoStep+10
+#define STEPPERMINUS10 73 // ServoStep-10
+#define STEPPERZU 74
+#define STEPPERAUF 75
+#define STEPPER_15DEG 76      // mittlere POS 1
+#define STEPPER_MINUS15DEG 77 // mittlere POS 2
+
+// ADC
+
+#define ADC0_CALIBRATE 80
+#define ADC0_MULTI 90
+#define ADC1_CALIBRATE 81
+#define ADC1_MULTI 91
+#define ADC2_CALIBRATE 82
+#define ADC2_MULTI 92
+#define ADC3_CALIBRATE 83
+#define ADC3_MULTI 93
+#define ADC4_CALIBRATE 84
+#define ADC4_MULTI 94
+#define ADC5_CALIBRATE 85
+#define ADC5_MULTI 95
+#define ADC6_CALIBRATE 86
+#define ADC6_MULTI 96
+#define ADC7_CALIBRATE 87
+#define ADC7_MULTI 97
+#define ADC_RAW_DATAMODE 88
+#define ADC_LOAD_CONFIG 98
+#define ADC_SAVE_CONFIG 99
+#define ADC_TESTMODE 89
+
+// Device Control and Ini events
+#define VENTIL1KALI 100 // Init Heizungsventil neu
+#define MOTORTOGGLE 101 // Switch Drehrichtung um
+#define EINGABEFELD 102 // Input to µC
+#define PIRDELAY 103    // Im PIR Modus Zeit bis Licht/Relais aus geht
+#define HTML 104
+#define CURDIFF 105 // CUR_DIFF , zur Motorcontrolle bei Strommessung. Vorsicht , STD ca bei 20
+// Set temp via rotary decoder pins
+#define SET_THERMY_TEMP 106
+#define SET_FROST_EIN 107
+#define SET_FROST_AUS 108
+
+// 3 x PIR Events
+#define PIRx3_DELAY 120
+#define PIRx3_1 121
+#define PIRx3_2 122
+#define PIRx3_3 123
+#define PIRx3_OFF 124
+
+#define SOLAR_AUTOMODE_ON 125
+#define SOLAR_AUTOMODE_OFF 126
+
+#define RELAIS1_1_ON 130
+#define RELAIS1_2_ON 131
+#define RELAIS1_3_ON 132
+#define RELAIS1_4_ON 133
+#define RELAIS1_5_ON 134
+#define RELAIS1_6_ON 135
+#define RELAIS1_7_ON 136
+#define RELAIS1_8_ON 137
+#define RELAIS1_9_ON 138
+#define RELAIS1_10_ON 139
+#define RELAIS1_11_ON 140
+#define RELAIS1_12_ON 141
+#define RELAIS1_13_ON 142
+#define RELAIS1_14_ON 143
+#define RELAIS1_15_ON 144
+#define RELAIS1_16_ON 145
+
+#define RELAIS1_1_OFF 150
+#define RELAIS1_2_OFF 151
+#define RELAIS1_3_OFF 152
+#define RELAIS1_4_OFF 153
+#define RELAIS1_5_OFF 154
+#define RELAIS1_6_OFF 155
+#define RELAIS1_7_OFF 156
+#define RELAIS1_8_OFF 157
+#define RELAIS1_9_OFF 158
+#define RELAIS1_10_OFF 159
+#define RELAIS1_11_OFF 160
+#define RELAIS1_12_OFF 161
+#define RELAIS1_13_OFF 162
+#define RELAIS1_14_OFF 163
+#define RELAIS1_15_OFF 164
+#define RELAIS1_16_OFF 165
+#define HEIZUNG_AUTO_ON 166
+#define HEIZUNG_AUTO_OFF 167
+
+#define EVT_WEBRADIO_NEXT 170
+#define EVT_WEBRADIO_VOLPLUS 171
+#define EVT_WEBRADIO_VOLMINUS 172
+#define EVT_WEBRADIO_INPUTSOURCE 173
+#define EVT_WEBRADIO_SENDERWAHL 174
+#define EVT_WEBRADIO_STOP 175
+#define EVT_WEBRADIO_URL 176
+
+// SPYKEE EVENTS
+#define SPYKEE_STOP 200
+#define SPYKEE_MOVE_FORWARD 201
+#define SPYKEE_MOVE_BACKWARD 202
+#define SPYKEE_MOVE_LEFT 203
+#define SPYKEE_MOVE_RIGHT 204
+#define SPYKEE_MOVE_HEAD_UP 205
+#define SPYKEE_MOVE_HEAD_DOWN 206
+#define SPYKEE_MOVE_PLAY_SOUND 207
+#define SPYKEE_MOVE_FASTER 208
+#define SPYKEE_MOVE_SLOWER 209
+
+
+
+// Setup&Config
+#define M_VBATT_MIN 300
+#define M_VBATT_MAX 301
+#define M_ABATT_MIN 302
+#define M_ABATT_MAX 303
+#define M_VPANEL_MIN 304
+#define M_VPANEL_MAX 305
+#define M_APANEL_MIN 306
+#define M_APANEL_MAX 307
+#define M_VUSE_MIN 308
+#define M_VUSE_MAX 309
+#define M_AUSE_MIN 310
+#define M_AUSE_MAX 311
+
+#define M_STELL_MAX 320
+#define M_STELL_MIN 321
+#define M_STELL_NIGHT_MAX 322
+#define M_STELL_NIGHT_MIN 323
+#define M_STELL_NIGHT_TIME 324
+#define M_STELL_DAY_TIME 325
+#define SWITCH_INVERT_ON 326
+#define SWITCH_INVERT_OFF 327
+
+// Pages
+#define HTML_HOME 400
+#define HTML_SETTINGS 401
+#define HTML_TASK 402
+#define HTML_SPYKEE 403
+#define HTML_ADC 404
+#define HTML_ALEXA 405
+
+#define HTML_HW 406        // Keep HTML the last number here,because it is a programming delimiter
+#define HTML_EMAIL 407     // Email Setup
+#define HTML_I2C 408       // I2C Scan
+#define HTML_PORTS 409     // Ports konfiguration
+#define HTML_ADMIN 410     // Ports konfiguration
+#define HTML_WEBSERIAL 411 // WEBSERIAL Console
+#define HTML_REMSTAT 412
+#define HTML_TOUCHBTN 413
+#define HTML_IR 414
+#define HTML_PORTEXPANDER 415
+#define HTML_END_PAGES 449
+
+// HARDWARE Config Events
+#define HW_CONFIG_HAS_1WIRE 500     //  Last Bit , Use GPIO D2 , Default all uses 1Wire
+#define HW_CONFIG_HAS_MOTOR 501     // Use GPIO 12 & 14 & A0
+#define HW_CONFIG_HAS_SCREEN 502    // Use GPIO 12,13,14,15,16,5  see ili9431.ino for settings , this are dummys
+#define HW_CONFIG_HAS_RELAIS1_1 503 //
+#define HW_CONFIG_HAS_RELAIS1_2 507 //
+#define HW_CONFIG_HAS_433_TX 504    //  Use GPIO 4
+#define HW_CONFIG_HAS_433_RX 505    //  Use GPIO 5 or 10 with TFT
+#define HW_CONFIG_HAS_SWITCH 506    //  Use GPIO 5 or 14
+#define HW_CONFIG_HAS_PIR 508       // Use GPIO 5 by default
+#define HW_CONFIG_HAS_RGBLED 509    // use 12/13/15
+#define HW_CONFIG_HAS_SERVO 510     // USE GPIO 12
+#define HW_CONFIG_HAS_BEEPER 511    // USE GPIO
+#define HW_CONFIG_HAS_PIRx3 512     // Use GPIO 5 by default
+#define HW_CONFIG_HAS_LIGHTSENSOR 513
+#define HW_CONFIG_HAS_SERIAL_CLIENT 514
+#define HW_CONFIG_HAS_MULTI_ADC 515 // Not working , Used Atmega328 client instead
+// #define HW_CONFIG_HAS_SCREEN  516
+#define HW_CONFIG_HAS_IRF520 517 // Mosfet
+#define HW_CONFIG_HAS_GASSENSOR 518
+#define HW_CONFIG_HAS_I2C_CLIENT 519 // Atmel/Nucleo as I2C Client
+#define HW_CONFIG_HAS_STEPPER 520    // use 12/13/14/15
+#define HW_CONFIG_HAS_RELAIS2_1 521
+#define HW_CONFIG_HAS_SCREEN_144 522 //
+#define HW_CONFIG_HAS_SCREEN_180 523 //
+#define HW_CONFIG_HAS_IKS01A1 524
+#define HW_CONFIG_HAS_MOTORSHIELD 525 // Avoid port conflict using this shield !!!
+#define HW_CONFIG_HAS_RELAIS2_2 526
+// #define HW_CONFIG_HAS_SERIELL_ECHO 526
+#define HW_CONFIG_HAS_ALEXA 527
+#define HW_CONFIG_HAS_THERMY 528
+#define HW_CONFIG_HAS_2BUTTON 529 // Typically Up/Down for Rollo
+#define HW_CONFIG_HAS_ANALOG_SWITCH 531
+#define HW_CONFIG_HAS_5BUTTONS 532         // Only for ESP32 , Buttons didnt work because electric miss behaviour of the device
+#define HW_CONFIG_HAS_4RELAIS 533          // Sysaofo test
+#define HW_CONFIG_HAS_ROLLO 534            // Bit for handling different Alexa behaviour
+#define HW_CONFIG_HAS_PORTMANIPULATION 535 // FREE NOT USED
+#define HW_CONFIG_HAS_VOLTMETER 536        // ESP32 Solar , settings for ADC Mode 11   Not used anymore
+#define HW_CONFIG_HAS_3BUTTON 537          // Typically Up/Down/ENTER for Menu
+#define HW_CONFIG_HAS_ADS1015 538
+#define HW_CONFIG_HAS_TOUCH 539 // Uses TFT SPI Pins
+#define HW_CONFIG_HAS_PCF8574 540
+#define HW_CONFIG_HAS_RELAISx8 541
+#define HW_CONFIG_HAS_I2C_RELAISx8 542
+#define HW_CONFIG_HAS_RELAISx16 543
+#define HW_CONFIG_HAS_EPEVER_RS485 544
+#define HW_CONFIG_HAS_CONTROL 545
+#define HW_CONFIG_REXOMATEN 546
+#define HW_CONFIG_HAS_HWCONFIG 547
+#define HW_CONFIG_HAS_FROSTWAECHTER 548
+#define HW_CONFIG_HAS_STELLMOTOR 549
+#define HW_CONFIG_HAS_BLUETOOTH 550
+#define HW_CONFIG_HAS_DUE 551         // Dummy only
+#define HW_CONFIG_HAS_VOLTMETER12 552 // ESP32 Solar u.a. , settings for ADC Mode
+#define HW_CONFIG_HAS_SDCARD 553      // ESP32 Solar u.a. , settings for ADC Mode
+
+#define HW_CONFIG_HAS_MAX 563 //  Last Bit , Use GPIO D2 , Default all uses 1Wire
+// Bis 599 für ext config
+
+// HARDWARE CONFIG Events     add 128 dec to port for reverse handling
+#define HW_SET_RELAIS1_PORT 600
+#define HW_SET_RELAIS2_PORT 601
+#define HW_SET_RELAIS3_PORT 602
+#define HW_SET_RELAIS4_PORT 603
+
+#define HW_SET_SWITCH1_PORT 610
+#define HW_SET_SWITCH2_PORT 611
+#define HW_SET_SERVO_PORT 612
+#define HW_SET_PIR_PORT 613
+#define HW_SET_IR_PORT 614
+#define HW_SET_SDA_PORT 615
+#define HW_SET_SCL_PORT 616
+#define HW_SET_MISO_PORT 617
+#define HW_SET_MOSI_PORT 618
+#define HW_SET_SCK_PORT 619
+#define HW_SET_DC_PORT 620
+#define HW_SET_RST_PORT 621
+#define HW_SET_TFT_CS_PORT 622
+#define HW_SET_SPI1_CS_PORT 623
+#define HW_SET_SPI2_CS_PORT 624
+#define HW_SET_SPI3_CS_PORT 625
+
+#define HW_SET_ADC1_I2C_ADDR 626
+#define HW_SET_ADC2_I2C_ADDR 627
+#define HW_SET_OLED_I2C_ADDR 628
+#define HW_SET_ATMEGA_I2C_ADDR1 629
+#define HW_SET_I2C_ADDR2 630
+
+#define HW_SET_TOUCH_INVERT 631
+#define HW_SET_TFT_ROTATION 632 //
+#define HW_SET_TFT_ROTATE0 0
+#define HW_SET_TFT_ROTATE90 1
+#define HW_SET_TFT_ROTATE180 2
+#define HW_SET_TFT_ROTATE270 3
+
+// TASK Events
+#define TASK_SET_START_TIME 700
+#define TASK_SET_END_TIME 701
+#define TASK_SET_TARGET 702
+#define TASK_SET_VALUE 703
+#define TASK_SET_ACTION 704
+#define TASK_ADD_TASK 705
+#define TASK_DELETE_TASK 706
+#define TASK_SAVE_TASKS 707
+#define TASK_REMOVE_TASKS 708
+#define TASK_SET_TRIGGER 709
+#define TASK_SET_RUNFLAGS_PAUSED 710
+#define TASK_SET_RUNFLAGS_AKTIV 711
+#define TASK_SET_STD_TASK 712
+#define TASK_SET_MQTT_TASK 713
+
+// Sys Events
+#define SYS_SAVECONFIG 800   // speicher Config
+#define SYS_REMOVECONFIG 801 // lösche Config. Normalerweise wird immer die Config gelesen. Per serial kann das unterbrochen werden
+// #define SYS_RAUM 802            // change room name
+#define SYS_SHOWINFO 802
+#define MQTTSERVER 803
+#define SYS_EXTERN_TEMP 804 // MQTT Adresse für externen Sensor der abgefragt werden soll
+#define SYS_SEND 805
+#define SYS_TEMP 806
+#define SYS_ADC_SLEEP 807
+#define SYS_HTTP_REFRESH 808
+#define SYS_TIMESERVER 809
+#define SYS_TIME_OFFSET 810
+#define SYS_SAVEHW 813
+#define SYS_REMOVEHW 814
+#define SYS_MQTTSERVER 815
+#define SYS_INFOTEXT 816
+#define SYS_MQTT_SLEEP 817
+#define SYS_BRIGHTNESS 818
+#define SYS_INTERN_TEMP 819 // MQTT Adresse für internen Sensor der abgefragt werden soll, zB für Heizungssteuerung
+
+#define SYS_ALEXA_DEV1 820
+#define SYS_ALEXA_DEV2 821
+#define SYS_ALEXA_DEV3 822
+#define SYS_ALEXA_DEV4 823
+#define SYS_SET2HTTP 824
+#define SYS_SET2HTTPS 825
+#define SYS_BEEPER 826 // Beeper auslösen
+#define SYS_FINGER_CREATENEW    827
+#define SYS_FINGER_ID   828
+#define SYS_FINGER_NAME 829
+// int alexa_devices;
+// EMAIL
+#define SYS_SMTP_HOST 830
+#define SYS_SENDER_EMAIL 831
+#define SYS_SENDER_PASS 832
+#define SYS_RECEIVER_EMAIL 833
+#define SYS_SAVE_EMAIL_CONFIG 834
+#define SYS_REMOVE_EMAIL_CONFIG 835
+#define SYS_MAIL_TOGGLE 836
+#define SYS_TESTMAIL 837
+#define SYS_I2CTIMER 838
+#define SYS_LANIP 850
+#define SYS_LANNETMASK 851
+#define SYS_LANGW 852
+#define SYS_LANDNS 853
+#define SYS_NRF_ADDR 854
+#define SYS_PREP_TUER_PASS 855
+#define SYS_TUER_PASS 856
+#define SYS_LTE_NUMBER 857
+#define SYS_LTE_TEXT 858
+#define SYS_LTE_SEND 859
+#define SYS_SETSQLDATABASE 860
+#define SYS_SQLSERVERIP 861
+#define SYS_SQLPASSWORD 862
+#define SYS_SQLUSER 863
+#define SYS_SQLPORT 864
+#define SYS_CAM1_IP  865
+#define SYS_CAM2_IP 866
+
+// Sysadm event
+#define NEUSTART 900  // System reboot
+#define STOPALARM 901 // Schalte Boileralarm aus
+#define SET_SSID 902  // Set SSET ID uns PASSWORD
+#define SET_PASS 903  // Set SSET ID uns PASSWORD
+#define SYS_SET_MACHINE 904
+#define SYS_SET_RAUM 905
+#define SYS_VOLTAGE24_ON 906  // Panel Voltage to go to 24 V Mode
+#define SYS_VOLTAGE24_OFF 907 // Voltage to go back to 12 V Mode
+#define SYS_SAVEALL_AND_REBOOT 908
+
+// HWConfig SET Ports Events
+#define HW_CONFIG_SET_1WIRE_DEFAULT_PORT 1000    // Use GPIO 3
+#define HW_CONFIG_SET_MOTOR_DEFAULT_PORT1 1001   // Use GPIO 12 & 14 & A0
+#define HW_CONFIG_SET_MOTOR_DEFAULT_PORT2 1002   // Use GPIO 12 & 14 & A0
+#define HW_CONFIG_SET_MOTOR_CURRENT_CONTROL 1003 // Use GPIO 12 & 14 & A0
+
+#define HW_CONFIG_SET_TFT_DEFAULT_MOSI 1004 // MOSI
+#define HW_CONFIG_SET_TFT_DEFAULT_MISO 1005 // MISO
+#define HW_CONFIG_SET_TFT_DEFAULT_SCLK 1006 // SCLK
+#define HW_CONFIG_SET_TFT_DEFAULT_CS 1007   // CS
+#define HW_CONFIG_SET_TFT_DEFAULT_DC 1008   // DC
+#define HW_CONFIG_SET_TFT_DEFAULT_RST 1009  // RST, Use GPIO 12,13,14,15,16,5
+
+#define HW_CONFIG_SET_RELAIS1_1_DEFAULT_PORT 1010 // USE GPIO 4 or 10 by default , Rollo uses GPIO 4 / Feuchte_licht 14
+#define HW_CONFIG_SET_RELAIS1_2_DEFAULT_PORT 1011 // USE GPIO 4 and 5/13  by defualt, Rollo uses GPIO 5 / Feuchte_licht 13
+
+#define HW_CONFIG_SET_433_TX_DEFAULT_PORT 1012 //  Use GPIO 4
+#define HW_CONFIG_SET_433_RX_DEFAULT_PORT 1013 //  Use GPIO 5 or 10 with TFT
+#define HW_CONFIG_SET_SWITCH_DEFAULT_PORT 1014 //  Use GPIO 5 or 14
+#define HW_CONFIG_SET_PIR_DEFAULT_PORT 1015    // Use GPIO 5 by default
+
+#define HW_CONFIG_SET_RGBLED_DEFAULT_PORT1 1016 // use 12/13/15
+#define HW_CONFIG_SET_RGBLED_DEFAULT_PORT2 1017 // use 12/13/15
+#define HW_CONFIG_SET_RGBLED_DEFAULT_PORT3 1018 // use 12/13/15
+#define HW_CONFIG_SET_SERVO_DEFAULT_PORT 1019   // USE GPIO 12
+#define HW_CONFIG_SET_BEEPER_DEFAULT_PORT 1020  // USE GPIO 0 for Wemos mini
+#define HW_CONFIG_SET_PIR1_DEFAULT_PORT 1021    // Use GPIO 5 by default
+#define HW_CONFIG_SET_PIR2_DEFAULT_PORT 1022    // Use GPIO 14 by default
+#define HW_CONFIG_SET_PIR3_DEFAULT_PORT 1023    // Use GPIO 16 by default
+
+#define HW_CONFIG_SET_LIGHT_SENSOR 1024
+
+#define HW_CONFIG_SET_SERIAL_CLIENT_BAUD 1025
+#define HW_CONFIG_SET_SERIAL_CLIENT_RX 1026
+#define HW_CONFIG_SET_SERIAL_CLIENT_TX 1027
+// Not working , Used Atmega328 client instead
+#define HW_CONFIG_SET_ADC1_ON_PIN 1028
+#define HW_CONFIG_SET_ADC2_ON_PIN 1029
+#define HW_CONFIG_SET_ADC3_ON_PIN 1030
+#define HW_CONFIG_SET_OLED_I2C_SDA 1031 // default is 5 , 12 for Atmega/esp Combi Board
+#define HW_CONFIG_SET_OLED_I2C_SCL 1032
+#define HW_CONFIG_SET_OLED_ADDRESS 1033
+#define HW_CONFIG_SET_IRF520_PORT 1034
+#define HW_CONFIG_SET_GASSENSOR_PIN 1035
+#define HW_CONFIG_SET_I2C_CLIENT_SDA 1036 // Select 5 by default or 12 for KOmbi Board
+#define HW_CONFIG_SET_I2C_CLIENT_SCL 1037
+#define HW_CONFIG_SET_STEPPER_IN1 1038
+#define HW_CONFIG_SET_STEPPER_IN2 1039
+#define HW_CONFIG_SET_STEPPER_IN3 1040
+#define HW_CONFIG_SET_STEPPER_IN4 1041
+#define HW_CONFIG_SET_TFT_144_DEFAULT_PORT_CS 1042        //
+#define HW_CONFIG_SET_TFT_144_DEFAULT_PORT_A0 1043        //
+#define HW_CONFIG_SET_TFT_144_DEFAULT_PORT_SDA 1044       //
+#define HW_CONFIG_SET_TFT_144_DEFAULT_PORT_SCK 1045       //
+#define HW_CONFIG_SET_TFT_144_DEFAULT_PORT_RESET 1046     //
+#define HW_CONFIG_SET_TFT_144_DEFAULT_PORT_RESET_ALT 1047 // Alternative bei ESP32 DEV Kit mit 1,8 Zoll TFT
+#define HW_CONFIG_SET_TFT_144_BUTTON_1 1048
+#define HW_CONFIG_SET_TFT_144_BUTTON_2 1049
+#define HW_CONFIG_SET_TFT_144_BUTTON_3 1050
+#define HW_CONFIG_SET_RELAIS2_1_DEFAULT_PORT 1051 // USE GPIO 4 or 10 by default , Rollo uses GPIO 4 / Feuchte_licht 14
+#define HW_CONFIG_SET_RELAIS2_2_DEFAULT_PORT 1052 // USE GPIO 4 and 5/13  by defualt, Rollo uses GPIO 5 / Feuchte_licht 13
+#define HW_CONFIG_SET_SD_DEFAULT_MOSI 1053        // MOSI
+#define HW_CONFIG_SET_SD_DEFAULT_MISO 1054        // MISO
+#define HW_CONFIG_SET_SD_DEFAULT_SCLK 1055        // SCLK
+#define HW_CONFIG_SET_SD_DEFAULT_CS 1056          // CS
+
+// 10 SPARE
+#define HW_CONFIG_SET_I2C_IKS01A1_SDA 1060 // Select 5 by default
+#define HW_CONFIG_SET_I2C_IKS01A1_SCL 1061
+#define HW_CONFIG_SET_MOTOR_A 1062
+#define HW_CONFIG_SET_MOTOR_B 1063
+#define HW_CONFIG_SET_MOTOR_A_DIR 1064
+#define HW_CONFIG_SET_MOTOR_B_DIR 1065
+
+#define HW_CONFIG_SET_ALEXA_DEV1 1070 /// Feuchte_LICHT settings
+#define HW_CONFIG_SET_ALEXA_DEV2 1071
+// 30 SPARE
+#define HW_CONFIG_SET_THERMY_ROTARY_1 1100
+#define HW_CONFIG_SET_THERMY_ROTARY_2 1101
+#define HW_CONFIG_SET_2BUTTON_B1 1102
+#define HW_CONFIG_SET_2BUTTON_B2 1103
+#define HW_CONFIG_SET_ANALOG_SWITCH_PORT 1104
+#define HW_CONFIG_SET_5BUTTON1 1105 // Use it to set LEISTE LEDS oand Power to ON
+#define HW_CONFIG_SET_5BUTTON2 1106
+#define HW_CONFIG_SET_5BUTTON3 1107
+#define HW_CONFIG_SET_5BUTTON4 1108
+#define HW_CONFIG_SET_5BUTTON5 1109
+#define HW_CONFIG_SET_4RELAIS1 1110 // 15
+#define HW_CONFIG_SET_4RELAIS2 1111 // 13
+#define HW_CONFIG_SET_4RELAIS3 1112 // 12
+#define HW_CONFIG_SET_4RELAIS4 1113 // 14
+#define HW_CONFIG_SET_4RELAIS_LED1 1114
+#define HW_CONFIG_SET_4RELAIS_LED2 1115
+#define HW_CONFIG_SET_4RELAIS_USB 1116
+// ESP32 Solar , settings for ADC Mode 11   Not used anymore
+#define HW_CONFIG_SET_VMETER_PORT 1117
+#define HW_CONFIG_SET_VMETER2_PORT 1118
+#define HW_CONFIG_SET_VMETER3_PORT 1119
+#define HW_CONFIG_SET_VU_5V 1120 // Value at 5V , minimal accurate messare voltage
+#define HW_STEPS_IN_5V 1121      // Steps per 5V above 5V
+#define HW_CONFIG_SET_VU_STEP 1122
+#define HW_CONFIG_SET_BATLED1_PORT 1123
+#define HW_CONFIG_SET_BATLED2_PORT 1124
+
+#define HW_CONFIG_SET_3BUTTON_B1 1125
+#define HW_CONFIG_SET_3BUTTON_B2 1126
+#define HW_CONFIG_SET_3BUTTON_B3 1127
+#define HW_CONFIG_SET_TOUCH_IRQ 1128
+#define HW_CONFIG_SET_TOUCH_CS 1129
+
+#define HW_CONFIG_SET_RGBLED1_VALUE 1133
+#define HW_CONFIG_SET_RGBLED2_VALUE 1134
+#define HW_CONFIG_SET_RGBLED3_VALUE 1135
+#define HW_CONFIG_SET_NRF_CE 1136
+#define HW_CONFIG_SET_NRF_CS 1137
+
+#define DUMMY_HW_SET_END 1499
+//
+// dummy für 100 PORTS
+#define HW_PORT_0 1500
+#define HW_PORT_99 1599
+
+#define HW_PORT_SET_INPUT_PORT 1600
+#define HW_PORT_SET_OUTPUT_PORT 1601
+#define HW_PORT_SET_PWM_PORT 1602
+#define HW_PORT_SET_ADC_PORT 1603
+#define HW_PORT_SET_PORT_DESCR 1604
+#define HW_PORT_SET_PWM_PORT_VALUE 1605
+#define HW_PORT_SET_TOGGLE_STATE 1606
+
+#define HW_ADMIN_PAGES 2000     // max 100
+#define HW_ADMIN_PG_ACTION 2100 // max 100
+#define HW_ADMIN_PG_NAME 2200   // max 100
+
+#define HW_ADMIN_PG_EDIT 2599 // Edit Mode
+
+#define HW_TOUCH_BUTTONS 2600     // Touch Button create Mode, Max 1200 // 13 needed per button
+#define HW_TOUCH_BUTTONS_END 3799 // Touch Button create Mode, Max 1200
+
+#define HW_TOUCH_BUTTONS_ADD 3800
+#define HW_TOUCH_BUTTONS_DEL 3801
+#define HW_TOUCH_BUTTONS_SAVE 3802
+#define HW_TOUCH_BUTTONS_LOAD 3803
+#define HW_TOUCH_BUTTONS_RELOADSCREEN 3804
+#define HW_SET_ACTIVE_DISK_SD 3805
+#define HW_SET_ACTIVE_DISK_LittleFS 3806
+#define HW_SET_ACTIVE_DISK_HTTP 3807
+#define HW_TOUCH_CALIBRATION 3808
+#define HW_SET_VIDEOCAM 3809
+#define HW_REMSTAT_DEL_STATION 3810
+#define HW_TOUCH_BUTTONS_STORE 3811
+#define HW_TOUCH_BUTTONS_LIST 3812
+#define HW_REMSTAT_STATION_CONFIG 3813
+
+#define HW_REMSTAT_CONTROL 4800 // max 200
+
+#define HW_REMSTAT_DEVICE 5000 // max 1000
+#define HW_REMSTAT_DEVICE_END 5999
+
+#define FILE_LIST_MENU_FILTER 6000 // Dateiauswahlmenü Filter
+#define FILE_LIST_DIR 6001
+#define FILE_LIST_IRLOAD 6002
+#define FILE_LIST_REFRESH 6003
+#define FILE_LIST_BGLOAD 6004
+#define FILE_LIST_MENU 6010     // Dateiauswahlmenü
+#define FILE_LIST_MENU_END 6999 // Dateiauswahlmenü
+
+#define IR_PROGRAMMIUNG 7000
+#define IR_BUTTONS_RENAME 7001
+#define IR_BUTTONS_SAVE 7002
+#define IR_BUTTONS 7010     // IR Button Event , 1 per button
+                            // So second button has event 7011 and so on
+#define IR_BUTTONS_END 7399 // Buttons End 389 possible
+
+#define HW_KC868_A16_D1P0_ON 7400 // Portexpander,D(evice)1P(ort)0
+#define HW_KC868_A16_D1P1_ON 7401
+#define HW_KC868_A16_D1P2_ON 7402
+#define HW_KC868_A16_D1P3_ON 7403
+#define HW_KC868_A16_D1P4_ON 7404
+#define HW_KC868_A16_D1P5_ON 7405
+#define HW_KC868_A16_D1P6_ON 7406
+#define HW_KC868_A16_D1P7_ON 7407 // 1 PCF8574
+#define HW_KC868_A16_D2P0_ON 7408
+#define HW_KC868_A16_D2P1_ON 7409
+#define HW_KC868_A16_D2P2_ON 7410
+#define HW_KC868_A16_D2P3_ON 7411
+#define HW_KC868_A16_D2P4_ON 7412
+#define HW_KC868_A16_D2P5_ON 7413
+#define HW_KC868_A16_D2P6_ON 7414
+#define HW_KC868_A16_D2P7_ON 7415 // 2 PCF8574
+
+#define HW_KC868_A16_D1P0_OFF 7416 // Portexpander,D(evice)1P(ort)0
+#define HW_KC868_A16_D1P1_OFF 7417
+#define HW_KC868_A16_D1P2_OFF 7418
+#define HW_KC868_A16_D1P3_OFF 7419
+#define HW_KC868_A16_D1P4_OFF 7420
+#define HW_KC868_A16_D1P5_OFF 7421
+#define HW_KC868_A16_D1P6_OFF 7422
+#define HW_KC868_A16_D1P7_OFF 7423 // 1 PCF8574
+#define HW_KC868_A16_D2P0_OFF 7424
+#define HW_KC868_A16_D2P1_OFF 7425
+#define HW_KC868_A16_D2P2_OFF 7426
+#define HW_KC868_A16_D2P3_OFF 7427
+#define HW_KC868_A16_D2P4_OFF 7428
+#define HW_KC868_A16_D2P5_OFF 7429
+#define HW_KC868_A16_D2P6_OFF 7430
+#define HW_KC868_A16_D2P7_OFF 7431 // 2 PCF8574
+
+#define HW_KC868_A16_D3P0_ON 7432
+#define HW_KC868_A16_D3P1_ON 7433
+#define HW_KC868_A16_D3P2_ON 7434
+#define HW_KC868_A16_D3P3_ON 7435
+#define HW_KC868_A16_D3P4_ON 7436
+#define HW_KC868_A16_D3P5_ON 7437
+#define HW_KC868_A16_D3P6_ON 7438
+#define HW_KC868_A16_D3P7_ON 7439 // 3 PCF8574
+#define HW_KC868_A16_D4P0_ON 7440
+#define HW_KC868_A16_D4P1_ON 7441
+#define HW_KC868_A16_D4P2_ON 7442
+#define HW_KC868_A16_D4P3_ON 7443
+#define HW_KC868_A16_D4P4_ON 7444
+#define HW_KC868_A16_D4P5_ON 7445
+#define HW_KC868_A16_D4P6_ON 7446
+#define HW_KC868_A16_D4P7_ON 7447 // 4 PCF8574
+
+#define HW_KC868_A16_D3P0_OFF 7448
+#define HW_KC868_A16_D3P1_OFF 7449
+#define HW_KC868_A16_D3P2_OFF 7450
+#define HW_KC868_A16_D3P3_OFF 7451
+#define HW_KC868_A16_D3P4_OFF 7452
+#define HW_KC868_A16_D3P5_OFF 7453
+#define HW_KC868_A16_D3P6_OFF 7454
+#define HW_KC868_A16_D3P7_OFF 7455 // 3 PCF8574
+#define HW_KC868_A16_D4P0_OFF 7456
+#define HW_KC868_A16_D4P1_OFF 7457
+#define HW_KC868_A16_D4P2_OFF 7458
+#define HW_KC868_A16_D4P3_OFF 7459
+#define HW_KC868_A16_D4P4_OFF 7460
+#define HW_KC868_A16_D4P5_OFF 7461
+#define HW_KC868_A16_D4P6_OFF 7462
+#define HW_KC868_A16_D4P7_OFF 7463 // 4 PCF8574
+
+#define HW_PORTEXP_END 7999
+#define HW_MQTT_CONTROL 8000
+#define GAME_BUTTON 20000
+#endif
