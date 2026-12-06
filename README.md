@@ -1,5 +1,14 @@
 ## Hi there 👋
-
+Rexomat for GUITION ESP32-4848S040C , using Loyvan GFX TFT 480x480, MQTT and JPG Slideshow from SD/Internal/WEB.
+Rexomat is a project for mutiple ESP8266 / ESP32 (and some more) devices , Webinterface and TFT support, Build in this case for GUITION ESP32-4848S040C using PLATFORM IO & Pioarduino.
+This project is grown in the years and can maintain many external devices (Onewire, ADS1X15, PCF8575/8470,Modbus, ENS160, BMP180 etc) also many modules over I2C or serial ( LTE, Fingerprintreader, etc).
+Iam no good programmer but have fun in Bits & bytes , so you will find many bad code. Also many debug messages are active and code didnt compile without warnings, so still much to do ;)
+This Build is a snapshot/part of my current projects, it uses Loyvan GFX. The newest projects includes ESP32-P4 Mipi support for the JC8012 and ST7701 devices, build on LVGL.
+The strcuture of the config is quiet complex , the most important is done in Rex.h and in mysecrets.h.
+You must define a BUILD_SYS Constant in rex.h , which is predefined for the GUITION ESP32-4848S040C , ESP32S3 with 480x480 TFT.
+The list of BUILD_SYS available is a set of my build history , not all might work in this version , its just tested for GUITION ESP32-4848S040C.
+Because this is a multiplatform build , many Libaries are loaded , dont hesitaded on long build time. Most later configuration can be done  via webinterface.
+When u just need the GUITION ESP32-4848S040C part , you can threw away most of the code, feel free.
 <!--
 **Rexomat/rexomat** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
