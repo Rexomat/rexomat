@@ -1,6 +1,6 @@
 ## Hi there 👋
 Rexomat for GUITION ESP32-4848S040C , using Loyvan GFX TFT 480x480, MQTT and JPG Slideshow from SD/Internal/WEB.
-Rexomat is a project for mutiple ESP8266 / ESP32 (and some more) devices , Webinterface and TFT support, Build in this case for GUITION ESP32-4848S040C using PLATFORM IO & Pioarduino
+Rexomat is a project for mutiple ESP8266 / ESP32 (and some more) devices , Webinterface and TFT support, Build in this case for GUITION ESP32-4848S040C using PLATFORM IO & Pioarduino.
 This project is grown in the years and can maintain many external devices (Onewire, ADS1X15, PCF8575/8470,Modbus, ENS160, BMP180 etc) also many modules over I2C or serial ( LTE, Fingerprintreader, etc).
 Iam no good programmer but have fun in Bits & bytes , so you will find many bad code. Also many debug messages are active and code didnt compile without warnings, so still much to do ;)
 This Build is a snapshot/part of my current projects, it uses Loyvan GFX. The newest projects includes ESP32-P4 Mipi support for the JC8012 and ST7701 devices, build on LVGL.
